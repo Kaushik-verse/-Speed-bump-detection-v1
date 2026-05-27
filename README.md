@@ -1,23 +1,30 @@
 # 🚦 Speed Bump Detection for ADAS
-### YOLOv8 · Real-World Dataset · Google Colab Training · Streamlit App
+### YOLOv8 · Flask Backend · Advanced HTML/CSS UI · Real-World Dataset
 
 ---
 
 ## 📐 Project Architecture
 
-```
+```text
 speed_bump_detection/
 │
-├── data/                        # (empty – dataset lives in Colab)
 ├── models/
-│   └── best.pt                  # ← Place your trained weights here
+│   └── best.pt                  # Trained YOLOv8 weights
 │
 ├── src/
-│   ├── inference.py             # Detection pipeline (CPU)
-│   └── utils.py                 # Helpers (resize, summary, banner…)
+│   ├── inference.py             # YOLOv8 inference pipeline
+│   └── utils.py                 # Helper utilities
 │
-├── app.py                       # Streamlit web application
-├── requirements.txt             # Python dependencies
+├── templates/
+│   └── index.html               # Futuristic frontend UI
+│
+├── static/
+│   ├── uploads/
+│   ├── outputs/
+│   └── processed_videos/
+│
+├── app.py                       # Flask backend server
+├── requirements.txt
 ├── train_colab.ipynb            # Google Colab training notebook
 └── README.md
 ```
@@ -26,167 +33,184 @@ speed_bump_detection/
 
 ## 🔄 End-to-End Workflow
 
-```
+```text
 Real Dataset (Roboflow)
         │
         ▼
-  train_colab.ipynb          ← Run on Google Colab (T4 GPU)
-  (YOLOv8 training)
+ train_colab.ipynb
+ (YOLOv8 Training on Colab GPU)
         │
         ▼
-     best.pt                 ← Download trained weights
+      best.pt
         │
         ▼
-  streamlit run app.py       ← Local Mac CPU inference
+ Flask Backend + HTML UI
         │
         ▼
-  Upload image → Detect → Bounding box + Confidence
+ Upload Image / Video
+        │
+        ▼
+ Real-Time Speed Bump Detection
 ```
 
 ---
 
 ## 🚀 Quickstart
 
-### Step 1 — Clone / download the project
+### Step 1 — Clone Repository
+
 ```bash
-git clone <your-repo> speed_bump_detection
-cd speed_bump_detection
+git clone https://github.com/Kaushik-verse/-Speed-bump-detection-v1.git
+cd -Speed-bump-detection-v1
 ```
 
-### Step 2 — Install dependencies
+---
+
+### Step 2 — Install Dependencies
+
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 3 — Train model on Google Colab
-1. Open `train_colab.ipynb` in [Google Colab](https://colab.research.google.com/)
-2. Set Runtime → GPU (T4)
-3. Get a free API key at [roboflow.com](https://roboflow.com)
-4. Paste API key in Step 3 of the notebook
-5. Run all cells
-6. Download `best.pt` when prompted
+---
 
-### Step 4 — Place model weights
+### Step 3 — Train Model on Google Colab
+
+1. Open `train_colab.ipynb`
+2. Enable GPU runtime (T4 recommended)
+3. Add your Roboflow API key
+4. Run all notebook cells
+5. Download `best.pt`
+
+---
+
+### Step 4 — Place Trained Model
+
+Move the downloaded model into the `models/` directory:
+
 ```bash
 mv ~/Downloads/best.pt models/best.pt
 ```
 
-### Step 5 — Launch the app
+---
+
+### Step 5 — Run Flask Application
+
 ```bash
-streamlit run app.py
+python app.py
 ```
 
-Open your browser at **http://localhost:8501**
+Open browser:
+
+```text
+http://127.0.0.1:5000
+```
 
 ---
 
-## 📊 Dataset
+## 🖥️ Web Application Features
 
-| Property      | Details                                |
-|---------------|----------------------------------------|
-| Source        | Roboflow Universe                      |
-| Type          | Real-world road images                 |
-| Format        | YOLOv8 (YOLO txt annotations)          |
-| Classes       | `speed_bump`, `no_speed_bump`          |
-| Splits        | train / valid / test                   |
-| License       | CC BY 4.0                              |
-
-> ⚠️ **No synthetic data is used.** All images are real road footage for accurate ADAS generalisation.
+| Feature | Description |
+|---|---|
+| Advanced futuristic UI | Custom cyberpunk-inspired HTML/CSS interface |
+| Image detection | Upload road images for speed bump detection |
+| Video processing | Process full road videos |
+| Confidence threshold slider | Adjust model confidence dynamically |
+| IoU threshold control | Suppress overlapping detections |
+| Real-time metrics | Detection count, confidence, inference time |
+| ADAS advisory system | Driver safety recommendations |
+| Annotated video download | Download processed output videos |
+| Drag-and-drop uploads | Interactive file upload support |
 
 ---
 
-## 🤖 Model
+## ⚙️ Technology Stack
 
-| Property       | Value                |
-|----------------|----------------------|
-| Architecture   | YOLOv8n (nano)       |
-| Parameters     | ~3.2 M               |
-| Input size     | 640 × 640            |
-| Inference HW   | CPU (Mac)            |
-| Framework      | Ultralytics          |
+| Component | Technology |
+|---|---|
+| Detection Model | YOLOv8n |
+| Backend | Flask |
+| Frontend | HTML5 + CSS3 + JavaScript |
+| Computer Vision | OpenCV |
+| Deep Learning | PyTorch |
+| Dataset Platform | Roboflow |
+| Training Environment | Google Colab GPU |
 
-### Training hyperparameters
-| Param          | Value     |
-|----------------|-----------|
-| Epochs         | 100       |
-| Patience (ES)  | 20        |
-| Batch size     | 16        |
-| Optimizer      | AdamW     |
-| LR             | 0.001     |
-| Augmentation   | Mosaic, MixUp, HSV, flip |
+---
+
+## 🤖 Model Information
+
+| Property | Value |
+|---|---|
+| Architecture | YOLOv8n |
+| Parameters | ~3.2 Million |
+| Input Resolution | 640×640 |
+| Inference Device | CPU |
+| Framework | Ultralytics |
+
+---
+
+## 📊 Detection Features
+
+- Real-world speed bump detection
+- Bounding box visualization
+- Confidence score display
+- Video frame processing
+- CPU-based inference
+- ADAS safety advisory generation
+- Multi-format image/video support
 
 ---
 
 ## 📈 Evaluation Metrics
 
-The notebook reports:
-- **Precision** — of all detections, how many are correct
-- **Recall** — of all ground-truth bumps, how many were found
-- **mAP@0.5** — mean average precision at IoU=0.5
-- **mAP@0.5:0.95** — COCO-style mAP
-- **F1 score** — harmonic mean of P and R
+The trained model evaluates using:
+
+- Precision
+- Recall
+- mAP@0.5
+- mAP@0.5:0.95
+- F1 Score
 
 ---
 
-## 🖥️ Streamlit App Features
+## 📂 Supported File Formats
 
-| Feature                 | Description                                      |
-|-------------------------|--------------------------------------------------|
-| Image upload            | JPG, PNG, BMP, WEBP, TIFF                        |
-| Confidence slider       | 0.10 – 0.95 (live)                               |
-| NMS IoU slider          | Suppress overlapping boxes                        |
-| Annotated output        | Bounding boxes + class labels + confidence       |
-| Status banner           | SPEED BUMP DETECTED / ROAD CLEAR                 |
-| Detection table         | Per-box class, confidence, coordinates           |
-| ADAS advisory           | Driver alert message                             |
-| Inference time          | Displayed in milliseconds                        |
+### Images
+- JPG
+- PNG
+- BMP
+- WEBP
+- TIFF
 
----
-
-## 🎁 Bonus Features (in `src/utils.py`)
-
-- `process_video_frame()` — integrate with video/webcam pipelines
-- `create_result_banner()` — status overlay on output image
-- `encode_image_base64()` — for HTML embedding
-
-### Video processing example
-
-```python
-import cv2
-from ultralytics import YOLO
-from src.inference import load_model
-from src.utils import process_video_frame
-
-model = load_model("outputs/best.pt")
-cap = cv2.VideoCapture("road_video.mp4")
-
-while cap.isOpened():
-    ret, frame = cap.read()
-    if not ret:
-        break
-    annotated = process_video_frame(frame, model, conf_threshold=0.4, class_names=model.names)
-    cv2.imshow("Speed Bump Detection", annotated)
-    if cv2.waitKey(1) & 0xFF == ord("q"):
-        break
-
-cap.release()
-cv2.destroyAllWindows()
-```
+### Videos
+- MP4
+- AVI
+- MOV
+- MKV
+- WEBM
 
 ---
 
 ## 🛠️ Troubleshooting
 
-| Issue                          | Fix                                                     |
-|--------------------------------|---------------------------------------------------------|
-| `Model not found`              | Download `best.pt` from Colab and place in `models/`   |
-| Roboflow API error             | Get a free key at roboflow.com                          |
-| Slow inference                 | Normal on CPU (~200–600 ms per image)                   |
-| Low confidence scores          | Lower the threshold slider in the sidebar               |
-| CUDA errors in Colab           | Runtime → Change runtime type → T4 GPU                 |
+| Issue | Solution |
+|---|---|
+| `Model not found` | Place `best.pt` inside `models/` |
+| Flask server not starting | Install dependencies properly |
+| Video processing slow | Normal for CPU inference |
+| Detection not accurate | Lower confidence threshold |
+| Colab GPU unavailable | Change runtime type to T4 GPU |
 
 ---
 
 ## 📄 License
 
-MIT — free to use, modify, and distribute.
+MIT License
+
+---
+
+## 👨‍💻 Developer
+
+**Kaushik**  
+AI/ML Developer · Computer Vision Enthusiast · ADAS Projects
