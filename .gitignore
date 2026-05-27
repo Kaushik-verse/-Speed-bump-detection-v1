@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# macOS
+.DS_Store
+
+# IDEs
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Model weights
+*.pt
+*.pth
+*.onnx
+
+# Dataset files
+data/
+uploads/
+outputs/
+
+# Training runs
+runs/
+
+# Temporary files
+tmp/
+temp/
+
+# Streamlit cache
+.streamlit/
+
+# Coverage / testing
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Build files
+build/
+dist/
+
+# History
+.Rhistory

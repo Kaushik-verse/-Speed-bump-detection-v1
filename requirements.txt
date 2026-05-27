@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────
+# Speed Bump Detection for ADAS — Dependencies
+# Install: pip install -r requirements.txt
+# Python: 3.9+  |  Tested on macOS (CPU inference)
+# ─────────────────────────────────────────────────────────────
+
+# Core ML / Detection
+ultralytics>=8.0.0        # YOLOv8 framework
+
+# Web App
+streamlit>=1.32.0         # UI framework
+
+# Image processing
+opencv-python>=4.9.0      # bounding box drawing, image I/O
+Pillow>=10.0.0            # image format handling
+
+# Numerics
+numpy>=1.24.0
+
+# Optional: needed by ultralytics internally
+torch>=2.0.0              # CPU build is fine for Mac inference
+torchvision>=0.15.0
+
+# Roboflow (only needed in Colab for training, not for local inference)
+# roboflow>=1.1.0
